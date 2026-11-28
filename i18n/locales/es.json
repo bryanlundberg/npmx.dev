@@ -24,6 +24,7 @@
     "brand": "marca",
     "resources": "Recursos",
     "features": "Funcionalidades",
+    "tools": "herramientas",
     "other": "Otros",
     "sponsored_by": "Patrocinado por {list}"
   },
@@ -40,6 +41,7 @@
     "show_kbd_hints": "Resaltar atajos de teclado",
     "settings": "Abrir ajustes",
     "compare": "Abrir comparador",
+    "deps_stats": "Abrir herramienta de estadísticas de dependencias",
     "compare_from_package": "Abrir comparador (con el paquete actual)",
     "changelog": "Abrir registro de cambios",
     "navigate_results": "Navegar resultados",
@@ -188,6 +190,7 @@
       "theme_changed": "Tema cambiado a {theme}.",
       "accent_color_changed": "Color de acento cambiado a {color}.",
       "background_theme_changed": "Tono de fondo cambiado a {theme}.",
+      "foreground_theme_changed": "Tono de primer plano cambiado a {theme}.",
       "download_started": "Descargando tarball de {package}.",
       "copied_to_clipboard": "Copiado al portapapeles.",
       "npm_disconnected": "CLI de npm desconectada.",
@@ -203,12 +206,53 @@
     "popular_packages": "Paquetes populares",
     "settings": "configuración",
     "compare": "comparar",
+    "tools": "herramientas",
     "back": "atrás",
     "menu": "Menú",
     "mobile_menu": "Menú de navegación",
     "open_menu": "Abrir menú",
     "links": "Enlaces",
     "tap_to_search": "Toca para buscar"
+  },
+  "tools": {
+    "title": "herramientas",
+    "tagline": "utilidades para explorar paquetes y las dependencias de tu proyecto",
+    "meta_title": "Herramientas - npmx",
+    "meta_description": "Explora las herramientas de npmx para analizar paquetes y las dependencias de tu proyecto",
+    "deps_stats": {
+      "name": "estadísticas de dependencias",
+      "description": "Sube un package.json y revisa las estadísticas de cada dependencia"
+    }
+  },
+  "deps_stats": {
+    "title": "estadísticas de dependencias",
+    "meta_title": "Estadísticas de dependencias - npmx",
+    "meta_description": "Sube un package.json y explora las estadísticas de cada dependencia",
+    "upload": {
+      "section": "Package.json",
+      "label": "Subir package.json",
+      "hint": "Arrastra un package.json aquí o elige un archivo. Solo se leen los campos de dependencias; no se sube nada a ningún servidor",
+      "clear": "Limpiar",
+      "invalid_package_json": "package.json no válido"
+    },
+    "dependencies": {
+      "title": "Dependencias",
+      "count": "Sin dependencias | 1 dependencia | {count} dependencias",
+      "filter_label": "Filtrar dependencias",
+      "filter_placeholder": "Filtrar dependencias...",
+      "empty": "No se encontraron dependencias en este package.json",
+      "no_matches": "Ninguna dependencia coincide con tu filtro",
+      "non_registry": "No es un paquete del registro de npm"
+    },
+    "stats": {
+      "empty_title": "Selecciona una dependencia",
+      "empty_description": "Elige un paquete de la lista para ver descargas, tamaño, vulnerabilidades, tendencias y más",
+      "non_registry_title": "Dependencia local o remota",
+      "non_registry_description": "Esta entrada apunta a una dependencia de archivo, workspace, git o URL, por lo que no hay estadísticas del registro disponibles",
+      "declared_range": "Declarada",
+      "resolved_version": "Última",
+      "open_full_stats": "Abrir estadísticas completas"
+    }
   },
   "blog": {
     "title": "Blog",
@@ -258,7 +302,8 @@
     "back_to_archive": "Volver a todos los noodles",
     "missing": {
       "title": "Este noodle nunca salió del tazón.",
-      "body": "No tenemos ningún noodle con el nombre “{slug}” en el menú. O lo están preparando, o nunca lo escribieron. En cualquier caso, volver al archivo."
+      "body": "No tenemos ningún noodle con el nombre “{slug}” en el menú. O lo están preparando, o nunca lo escribieron. En cualquier caso, volver al archivo.",
+      "empty_bowl": "tazón vacío"
     }
   },
   "settings": {
@@ -270,7 +315,8 @@
       "display": "Visualización",
       "search": "Funciones de búsqueda",
       "language": "Idioma",
-      "keyboard_shortcuts": "Atajos de teclado"
+      "keyboard_shortcuts": "Atajos de teclado",
+      "reset": "Restablecer"
     },
     "data_source": {
       "label": "Fuente de datos",
@@ -316,11 +362,20 @@
       "slate": "Pizarra",
       "black": "Negro"
     },
+    "foreground_themes": {
+      "label": "Tono de primer plano",
+      "contrast": "Contraste",
+      "standard": "Estándar",
+      "muted": "Atenuado"
+    },
     "keyboard_shortcuts_enabled": "Activar atajos de teclado",
     "keyboard_shortcuts_enabled_description": "Los atajos de teclado pueden desactivarse si entran en conflicto con otros atajos del navegador o del sistema",
     "enable_code_ligatures": "Activar ligaduras en código",
     "enable_changelog_autoscroll": "Desplazar automáticamente a la versión solicitada",
-    "enable_changelog_autoscroll_description": "Desplazar automáticamente a la versión solicitada o cerca de ella en el registro de cambios del paquete"
+    "enable_changelog_autoscroll_description": "Desplazar automáticamente a la versión solicitada o cerca de ella en el registro de cambios del paquete",
+    "reset_settings": "Restablecer toda la configuración",
+    "reset_settings_description": "Restaura toda la configuración a sus valores predeterminados. Tu idioma se conserva.",
+    "reset_settings_confirm": "¿Restablecer toda la configuración a sus valores predeterminados?"
   },
   "i18n": {
     "missing_keys": "{count} traducción faltante | {count} traducciones faltantes",
@@ -374,13 +429,17 @@
       "forgejo": "Ver en Forgejo",
       "gitea": "Ver en Gitea",
       "gitee": "Ver en Gitee",
+      "pushin": "Ver en Pushin",
       "radicle": "Ver en Radicle",
       "socket_dev": "Ver en socket.dev",
       "sourcehut": "Ver en SourceHut",
       "tangled": "Ver en Tangled"
     },
     "collapse": "Contraer",
-    "expand": "Expandir"
+    "expand": "Expandir",
+    "copy_section_link": "Copiar enlace a {name}",
+    "section_link_copied": "Enlace copiado",
+    "copyMdError": "No se pudo cargar el markdown, inténtalo de nuevo más tarde"
   },
   "profile": {
     "display_name": "Nombre visible",
@@ -406,6 +465,7 @@
     "verified_provenance": "Procedencia verificada",
     "navigation": "Navegación del paquete",
     "copy_name": "Copiar nombre del paquete",
+    "copy_version": "Copiar versión del paquete",
     "deprecation": {
       "package": "Este paquete está obsoleto.",
       "version": "Esta versión está obsoleta.",
@@ -448,11 +508,13 @@
       "inspect_dependency_tree": "Inspeccionar árbol de dependencias",
       "size_tooltip": {
         "unpacked": "{size} tamaño desempaquetado (este paquete)",
-        "total": "{size} tamaño total desempaquetado (incluidas las {count} dependencias para Linux-x64)"
+        "total": "{size} tamaño total desempaquetado (incluidas las {count} dependencias para Linux-x64)",
+        "frozen": "{size} de tamaño total descomprimido antes de que se publicara la siguiente versión"
       },
       "main_information": "Información principal",
       "trends": "Tendencias",
-      "version_distribution": "Distribución de versiones"
+      "version_distribution": "Distribución de versiones",
+      "daily_downloads_heatmap": "Mapa de calor de descargas diarias"
     },
     "skills": {
       "title": "Habilidades del Agente",
@@ -509,8 +571,12 @@
       "pm_label": "Gestor de paquetes",
       "copy_command": "Copiar comando de instalación",
       "copy_dev_command": "Copiar comando de instalación como dependencia de desarrollo",
+      "copy_types_command": "Copiar comando de instalación de tipos",
       "dev_dependency_hint": "Instalar como dependencia de desarrollo",
-      "view_types": "Ver {package}"
+      "view_types": "Ver {package}",
+      "types_label": "Tipos",
+      "collapse_commands": "Ocultar comandos adicionales",
+      "expand_commands": "Mostrar comandos adicionales"
     },
     "create": {
       "title": "Crear nuevo proyecto",
@@ -519,7 +585,16 @@
     },
     "run": {
       "title": "Ejecutar",
-      "locally": "Ejecutar localmente"
+      "locally": "Ejecutar localmente",
+      "copy_command": "Copiar comando para ejecutar localmente"
+    },
+    "command": {
+      "copied_install": "Comando de instalación copiado",
+      "copied_dev_install": "Comando de instalación como dependencia de desarrollo copiado",
+      "copied_run": "Comando de ejecución copiado",
+      "copied_create": "Comando de creación copiado",
+      "copied_execute": "Comando de ejecución copiado",
+      "copied_skills": "Comando de skills copiado"
     },
     "readme": {
       "title": "Léeme",
@@ -551,6 +626,7 @@
       "description_to_none_provenance": "Esta versión se publicó sin {provenance}.",
       "description_to_none_trustedPublisher": "Esta versión se publicó sin {trustedPublishing}.",
       "description_to_provenance_trustedPublisher": "Esta versión usa {provenance} pero no {trustedPublishing}.",
+      "description_to_trustedPublisher_without_provenance": "Esta versión usa {trustedPublishing} pero se publicó sin {provenance}.",
       "fallback_install_provenance": "Los comandos de instalación están fijados a la versión {version}, la última con procedencia verificada.",
       "fallback_install_trustedPublisher": "Los comandos de instalación están fijados a la versión {version}, la última con publicación de confianza.",
       "provenance_link_text": "procedencia",
@@ -595,6 +671,7 @@
       "grouping_usage_about": "Acerca del agrupamiento por uso",
       "grouping_usage_all": "Todo",
       "grouping_usage_most_used": "Más usadas",
+      "order_by_downloads": "Ordenar por descargas",
       "recent_versions_only_tooltip": "Mostrar solo versiones publicadas en el último año.",
       "show_low_usage_tooltip": "Incluir grupos de versiones con menos del 1% de las descargas totales.",
       "y_axis_label": "Descargas",
@@ -616,8 +693,10 @@
       "no_match_filter": "Ninguna versión coincide con {filter}"
     },
     "timeline": {
+      "load_newer": "Cargar versiones más recientes",
       "load_more": "Cargar más",
       "load_error": "Error al cargar la línea temporal. Inténtalo de nuevo más tarde.",
+      "no_stable_versions": "No hay versiones estables para mostrar. Desactiva “solo estables” para incluir versiones preliminares.",
       "size_increase": "Tamaño de instalación aumentado un {percent}% ({size})",
       "size_decrease": "Tamaño de instalación reducido un {percent}% ({size})",
       "dep_increase": "{count} dependencias añadidas",
@@ -631,6 +710,7 @@
       "trusted_publisher_removed": "Publicación verificada eliminada",
       "provenance_added": "Procedencia activada",
       "provenance_removed": "Procedencia eliminada",
+      "deprecated": "Obsoleta",
       "chart": {
         "tab_aria_label": "Selección de métrica",
         "dependency_size": "Tamaño de dependencias",
@@ -639,6 +719,10 @@
         "zoom": "zoom",
         "reset_minimap": "restablecer minimapa",
         "ordered_versions": "solo estables",
+        "frozen_history": "historial congelado",
+        "sort_label": "Ordenar por",
+        "sort_time": "Fecha de publicación",
+        "sort_semver": "Semver",
         "copy_alt": {
           "key_changes": "Cambios clave: {version_events}.",
           "version_events": "versión {version}: {events}",
@@ -660,7 +744,8 @@
       "outdated_minor": "{count} versión menor por detrás (última: {latest}) | {count} versiones menores por detrás (última: {latest})",
       "outdated_patch": "Actualización de parche disponible (última: {latest})",
       "has_replacement": "Existen sugerencias para reemplazar esta dependencia",
-      "vulnerabilities_count": "{count} vulnerabilidad | {count} vulnerabilidades"
+      "vulnerabilities_count": "{count} vulnerabilidad | {count} vulnerabilidades",
+      "aliased_to": "Alias de {name}"
     },
     "peer_dependencies": {
       "title": "Dependencias Peer ({count})",
@@ -694,9 +779,11 @@
         "table_available": "Una tabla de datos para este gráfico está disponible a continuación.",
         "table_caption": "Tabla de datos del gráfico"
       },
+      "table_view": "Vista de tabla",
       "chart_view_toggle": "Alternar vista",
       "chart_view_combined": "Vista combinada",
       "chart_view_split": "Vista dividida",
+      "date": "Fecha",
       "granularity": "Granularidad",
       "granularity_daily": "Diaria",
       "granularity_weekly": "Semanal",
@@ -704,16 +791,20 @@
       "granularity_yearly": "Anual",
       "start_date": "Inicio",
       "end_date": "Fin",
+      "last_recorded_value": "* Último valor registrado",
       "loading": "Cargando...",
       "date_range": "{start} a {end}",
       "date_range_multiline": "{start}\na {end}",
       "download_file": "Descargar {fileType}",
+      "copy_file": "Copiar {fileType}",
       "toggle_annotator": "Alternar anotador",
+      "toggle_fullscreen": "Alternar pantalla completa",
       "toggle_stack_mode": "Alternar modo apilado",
       "open_options": "Abrir opciones",
       "close_options": "Cerrar opciones",
       "legend_estimation": "Estimación",
       "no_data": "No hay datos disponibles",
+      "no_data_short": "Sin datos",
       "y_axis_label": "{facet} {granularity}",
       "facet": "Faceta",
       "title": "Tendencias",
@@ -757,6 +848,29 @@
         "copy_url": "Copia esta URL para incrustar el gráfico en tu sitio web",
         "preview": "Vista previa",
         "tip": "Si no se proporcionan startDate y endDate en la URL, el gráfico mostrará los últimos 12 meses por defecto."
+      },
+      "sparkline_zoom_reset": {
+        "title": "Restablecer zoom · haz doble clic en el gráfico o pulsa Esc",
+        "aria_label": "Restablecer zoom"
+      },
+      "downloads_heatmap": {
+        "title": "Descargas diarias: últimas 52 semanas, del {from} al {to}",
+        "legend": {
+          "anomalies": "Días con recuentos de descargas faltantes o anómalos",
+          "max": "Máx.: {value} descargas el {date}",
+          "min": "Mín.: {value} descargas el {date}"
+        },
+        "nav_hint": "Usa ← → ↑ ↓",
+        "copy_alt": {
+          "introduction": "Mapa de calor de descargas diarias del paquete {package_name}. {date_range}.",
+          "no_data": "No hay datos de descargas fiables disponibles para este periodo.",
+          "summary": "Se registraron un total de {total} descargas en {days} días, con un promedio de {average} descargas por día.",
+          "peak": "La mayor actividad diaria fue el {date}, con {downloads} descargas.",
+          "busiest_weekday": "El día de la semana con más actividad fue el {weekday}, con un promedio de {average} descargas.",
+          "weekday_comparison": "En promedio, los días laborables registraron {weekdays} descargas por día, frente a {weekends} los fines de semana.",
+          "weekly_trend": "Entre la primera y la última semana completa con datos fiables, las descargas semanales cambiaron un {change}, de {first} a {last}.",
+          "excluded_days": "Se excluyeron {count} días naturales de estas estadísticas por datos faltantes, anómalos o aún no disponibles."
+        }
       }
     },
     "downloads": {
@@ -1084,6 +1198,15 @@
       "verified": "verificado",
       "verified_title": "Procedencia verificada"
     },
+    "staged_publish": {
+      "label": "publicación por etapas",
+      "title": "Publicado mediante publicación por etapas con aprobación 2FA"
+    },
+    "trusted_publishing": {
+      "label": "publicación de confianza",
+      "title": "Publicado con publicación de confianza",
+      "title_via": "Publicado con publicación de confianza mediante {provider}"
+    },
     "jsr": {
       "title": "también disponible en JSR"
     }
@@ -1407,7 +1530,8 @@
       "searching": "Buscando...",
       "remove_package": "Eliminar {package}",
       "packages_selected": "{count}/{max} paquetes seleccionados.",
-      "add_hint": "Añade al menos 2 paquetes para comparar."
+      "add_hint": "Añade al menos 2 paquetes para comparar.",
+      "version_hint": "Compara versiones específicas con {syntax}. Por ejemplo, escribe {first} y pulsa Enter, luego añade {second}."
     },
     "scatter_chart": {
       "title": "Comparar {x} vs {y}",
@@ -1782,7 +1906,8 @@
   "logo_menu": {
     "copy_svg": "Copiar logo como SVG",
     "copied": "¡Copiado!",
-    "browse_brand": "Explorar kit de marca"
+    "browse_brand": "Explorar kit de marca",
+    "open_new_tab": "Abrir npmx en una pestaña nueva"
   },
   "brand": {
     "title": "Marca",
@@ -1831,6 +1956,8 @@
   },
   "alt_logo_kawaii": "Una versión cuqui, redondeada y colorida del logotipo de npmx.",
   "changelog": {
+    "page_title": "Registro de cambios - {name} - npmx",
+    "meta_description": "Registro de cambios de {name}",
     "pre_release": "Pre-lanzamiento",
     "draft": "Borrador",
     "no_logs": "Lo sentimos, este paquete no publica registros de cambios o su formato no es compatible.",
@@ -1839,8 +1966,11 @@
       "p2": "Inténtalo de nuevo más tarde o {viewon}"
     },
     "version_unavailable": "La versión solicitada no está disponible.",
+    "copy_as_markdown": "Copiar registro de cambios como Markdown",
     "ungh": {
-      "rate_limit": "Lo sentimos, se alcanzó el límite de tasa de GitHub, inténtalo de nuevo en un momento"
+      "rate_limit": "Lo sentimos, se alcanzó el límite de tasa de GitHub, inténtalo de nuevo en un momento",
+      "hint": "Puedes ayudar a aumentar la cuota del límite de solicitudes instalando la app de GitHub UNGH",
+      "install": "Instalar la app de GitHub UNGH"
     }
   }
 }
