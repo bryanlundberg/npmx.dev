@@ -240,7 +240,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  /* Offset for fixed header - otherwise anchor headers are cutted */
+  /* Offset for fixed header - otherwise anchor headers are cut off */
   scrollbar-gutter: stable;
 }
 

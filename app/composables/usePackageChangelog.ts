@@ -39,7 +39,7 @@ export function usePackageHasChangelog(
 }
 
 /**
- * get whether current package has changelog via `useState` (is needed for command pallette)
+ * get whether current package has changelog via `useState` (is needed for command palette)
  */
 export function usePackageHasChangelogFromState() {
   return useState<boolean>(KEY)

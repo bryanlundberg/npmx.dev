@@ -527,7 +527,7 @@ describe('Heading & toc resolution', () => {
   })
 })
 
-describe('Turn plaintext #isssue/#pr, !pr, @account & commmit into links', () => {
+describe('Turn plaintext #issue/#pr, !pr, @account & commit into links', () => {
   describe('ATX heading #issue/#pr exemption & turn into links', () => {
     it("shouldn't turn issues/PRs into headings but into links", async () => {
       const info = changelogMdinfo()
@@ -704,7 +704,7 @@ describe('Turn plaintext #isssue/#pr, !pr, @account & commmit into links', () =>
 `)
   })
 
-  it('should turn mutliple issue/pr after each other issues/pr into links', async () => {
+  it('should turn multiple issue/pr after each other issues/pr into links', async () => {
     const info = changelogMdinfo()
     const renderer = await changelogRenderer(info)
     // test from fullcalendar v6.1.18

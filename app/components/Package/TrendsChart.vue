@@ -2068,7 +2068,7 @@ const copyEmbedUrl = () => copyEmbed(embedUrl.value)
                 <!-- Flat dashed tail for large packages when the final downloads bucket has no data -->
                 <g v-if="!pending && isDownloadsMetric" v-html="drawNoDataTail(svg)" />
 
-                <!-- Asterisk explaination for the last label value when the last value is null -->
+                <!-- Asterisk explanation for the last label value when the last value is null -->
                 <g v-if="!pending && isDownloadsMetric && selectedGranularity === 'daily'">
                   <text
                     :x="svg.drawingArea.left"

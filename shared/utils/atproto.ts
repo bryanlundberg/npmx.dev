@@ -22,7 +22,7 @@ export const generateBlogTID = (dateString: string, slug: string): string => {
     timestamp += offset
   }
 
-  // Clock id(3) needs to be the same everytime to get the same TID from a timestamp
+  // Clock id(3) needs to be the same every time to get the same TID from a timestamp
   return TID.create(timestamp * MS_TO_MICROSECONDS, TID_CLOCK_ID)
 }
 

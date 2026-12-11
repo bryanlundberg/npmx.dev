@@ -1,4 +1,4 @@
-// Shared utilies for client & embed versions of the downloads trend chart
+// Shared utilities for client & embed versions of the downloads trend chart
 
 import type { TextAlign, Theme as VueDataUiTheme } from 'vue-data-ui'
 import type { VueUiXyConfig, VueUiXyDatasetItem } from 'vue-data-ui/vue-ui-xy'

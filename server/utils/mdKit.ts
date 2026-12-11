@@ -14,7 +14,7 @@ import { hasProtocol } from 'ufo'
 
 /// for marked
 
-// constands
+// constants
 const npmJsHosts = new Set(['www.npmjs.com', 'npmjs.com', 'www.npmjs.org', 'npmjs.org'])
 
 /** These path on npmjs.com don't belong to packages or search, so we shouldn't try to replace them with npmx.dev urls */
@@ -376,7 +376,7 @@ export function renderToRawHtml({
   )
 }
 
-/// sanatizer
+/// sanitizer
 
 export const ALLOWED_ATTR: Record<string, string[]> = {
   '*': ['id'], // Allow id on all tags

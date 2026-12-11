@@ -171,7 +171,7 @@ export function getDependenciesResolutionLimitPure(
   //
   // We cannot _just_ return `next - RESOLUTION_GRACE_MS` however, because what if
   // a package has two consecutive releases within the grace period? We don't want
-  // to limit the oder version's dependencies to too far in the past! So we need to
+  // to limit the older version's dependencies to too far in the past! So we need to
   // do `max(next - RESOLUTION_GRACE_MS, publishedAt)`.
   //
   // That is still not enough: if the Babel 8.0.5 and 8.0.6 releases were close enough

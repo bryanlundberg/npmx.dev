@@ -6,7 +6,7 @@ export const GithubReleaseSchama = v.object({
   tag: v.string(),
   draft: v.boolean(),
   prerelease: v.boolean(),
-  markdown: v.nullable(v.string()), // can be null if no descroption was made
+  markdown: v.nullable(v.string()), // can be null if no description was made
   publishedAt: v.pipe(v.string(), v.isoTimestamp()),
 })
 

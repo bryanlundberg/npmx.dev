@@ -252,7 +252,7 @@ const config = computed<VueUiSparklineConfig>(() => {
     theme: 'dark',
     /**
      * The built-in skeleton loader kicks in when the component is mounted but the data is not yet ready.
-     * The configuration of the skeleton is customized for a seemless transition with the final state
+     * The configuration of the skeleton is customized for a seamless transition with the final state
      */
     skeletonConfig: {
       style: {
